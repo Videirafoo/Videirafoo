@@ -21,6 +21,7 @@ PUBLIC_PAGES = [
     "/trilha",
     "/competencias",
     "/laboratorio",
+    "/algoritmos",
     "/readme",
     "/comparar",
     "/historico",
@@ -37,11 +38,13 @@ HOME_EDUCATION_LINKS = (
     '<a href="/trilha">Trilha</a>'
     '<a href="/competencias">Competências</a>'
     '<a href="/laboratorio">Laboratório</a>'
+    '<a href="/algoritmos">Algoritmos</a>'
 )
 LAB_NAV_MARKER = '<nav aria-label="Navegação do laboratório">'
 LAB_EDUCATION_LINKS = (
     '<a href="/trilha">Trilha Educacional</a>'
     '<a href="/competencias">Matriz de Competências</a>'
+    '<a href="/algoritmos">Algoritmos</a>'
 )
 
 
@@ -139,6 +142,10 @@ def create_app(
     @app.get("/laboratorio")
     def pagina_laboratorio():
         return render_template("laboratorio.html")
+
+    @app.get("/algoritmos")
+    def pagina_algoritmos():
+        return render_template("algoritmos.html")
 
     @app.get("/readme")
     def pagina_readme():
