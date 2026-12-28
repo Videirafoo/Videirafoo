@@ -6,10 +6,7 @@
 
 **Estudante de Engenharia de Software | Universidade de Vassouras | Python, Java e desenvolvimento web | Projetos acadêmicos e aprendizado prático.**
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=900&lines=Engenharia+de+Software;Python+%7C+Java+%7C+TypeScript+%7C+Flutter;SaaS+%7C+APIs+%7C+Automa%C3%A7%C3%A3o+%7C+IA;Aprender+%E2%86%92+Construir+%E2%86%92+Testar+%E2%86%92+Melhorar)](https://git.io/typing-svg)
-
-[![GitHub followers](https://img.shields.io/github/followers/Videirafoo?style=for-the-badge&logo=github&label=Seguidores)](https://github.com/Videirafoo?tab=followers)
-[![Profile views](https://komarev.com/ghpvc/?username=Videirafoo&style=for-the-badge&color=0e75b6&label=VISITAS)](https://github.com/Videirafoo)
+Python · Java · Desenvolvimento web · Aprendizado prático
 
 </div>
 
@@ -55,8 +52,8 @@ Aplicação pública que analisa repositórios e perfis do GitHub usando checks 
 - laboratório educacional com **10 mini sistemas ligados ao backend Flask e às funções Python originais**;
 - **Trilha Educacional com 6 níveis e 18 missões ligadas a evidências reais**, com progresso local no navegador;
 - **Matriz Viva de Competências com 10 competências**, construída a partir de código público, testes, CI, deploy, documentação e contribuição open source — sem transformar evidência em certificação automática de domínio;
-- **180 testes automatizados passando** na execução de referência;
-- **92,6% de cobertura real**, medida com branches e protegida por gate mínimo de **90%**;
+- **214 testes automatizados e 97,9% de cobertura** na execução histórica #135 ([evidências](./QUALITY.md)); gate mínimo de 90%.
+- Para resultados atuais, consulte a [CI do Dashboard](https://github.com/Videirafoo/Videirafoo/actions/workflows/student-dashboard.yml) e o artefato de qualidade da execução correspondente.
 - auditoria informativa de dependências com `pip-audit`, sem vulnerabilidade conhecida reportada na execução de referência.
 
 ### Abrir
@@ -157,9 +154,18 @@ A coleção de mini sistemas não é apenas uma lista em Markdown. Há diretóri
 | [Lista-01-segundo-periodo](https://github.com/Videirafoo/Lista-01-segundo-periodo) | fundamentos de algoritmos e lógica em Python |
 | [Lista-02-segundo-periodo](https://github.com/Videirafoo/Lista-02-segundo-periodo) | listas, funções e manipulação de dados |
 | [Lista-03-segundo-periodo](https://github.com/Videirafoo/Lista-03-segundo-periodo) | busca sequencial e busca binária |
-| [lista-04-segundo-periodo](https://github.com/Videirafoo/Lista-04-segundo-periodo) | recursividade em Python |
-| [lista-05-revisao-segundo-periodo](https://github.com/Videirafoo/Lista-05-revisao-segundo-periodo) | revisão de algoritmos e lógica |
-| [jogo_primeiro_periodo](https://github.com/Videirafoo/Jogo_primeiro_periodo) | jogo de adivinhação com funções, validação e CI |
+| [Lista-04-segundo-periodo](https://github.com/Videirafoo/Lista-04-segundo-periodo) | recursividade em Python |
+| [Lista-05-revisao-segundo-periodo](https://github.com/Videirafoo/Lista-05-revisao-segundo-periodo) | revisão de algoritmos e lógica |
+| [Jogo_primeiro_periodo](https://github.com/Videirafoo/Jogo_primeiro_periodo) | Action-RPG narrativo em Python/pygame-ce (V2 Beta) |
+| [Algoritmo-caca-ao-tesouro](https://github.com/Videirafoo/Algoritmo-caca-ao-tesouro) | matrizes e distância Manhattan |
+| [algoritmo_cavalo_tabuleiro](https://github.com/Videirafoo/algoritmo_cavalo_tabuleiro) | matrizes e movimentos válidos |
+| [algoritmos_dicionarios](https://github.com/Videirafoo/algoritmos_dicionarios) | dicionários e operações de dados |
+| [trabalho_de_implementacao_segundo_periodo](https://github.com/Videirafoo/trabalho_de_implementacao_segundo_periodo) | nove algoritmos de ordenação |
+| [Landing-page](https://github.com/Videirafoo/Landing-page) | sistema escolar B.A.S.E. |
+| [fork-commit-merge](https://github.com/Videirafoo/fork-commit-merge) | fork de contribuição open source |
+| [Videirafoo](https://github.com/Videirafoo/Videirafoo) | perfil, trilhas e Student Dashboard |
+
+As cinco listas documentam **72 exercícios** (10 + 20 + 30 + 6 + 6); o catálogo reúne 13 repositórios públicos conforme inventário de 28/12/2026.
 
 ---
 
@@ -171,7 +177,8 @@ Para quem está começando, o repositório possui uma trilha que combina documen
 - **[Matriz Viva de Competências](https://github-student-dashboard-videirafoo.onrender.com/competencias)** — competências ligadas a evidências públicas que se atualizam sem inflar progresso artificialmente;
 - [`GUIA_DE_ESTUDOS.md`](./GUIA_DE_ESTUDOS.md) — mapa conceitual e evidências de domínio;
 - [`PADRAO_DE_ENSINO.md`](./PADRAO_DE_ENSINO.md) — regra canônica para criar conteúdo educacional;
-- [`conteudos/python-para-iniciantes`](./conteudos/python-para-iniciantes)
+- **[Python para iniciantes](./conteudos/python-para-iniciantes)** — curso disponível neste repositório, com módulos 00–10 e projeto final.
+- [`ROADMAP.md`](./ROADMAP.md) — plano educacional de janeiro a junho de 2027
 - [`IDEIAS_DE_PROJETOS.md`](./IDEIAS_DE_PROJETOS.md) — **ideias, não projetos entregues**
 - [`ROADMAP_CONTEUDO.md`](./ROADMAP_CONTEUDO.md) — planejamento e estado das próximas entregas
 - [`REFERENCIAS_OPEN_SOURCE.md`](./REFERENCIAS_OPEN_SOURCE.md) — referências estudadas e padrões generalizados absorvidos
@@ -196,7 +203,7 @@ As coleções abaixo são **direção futura**. Elas não são tratadas como rep
 
 <div align="center">
 
-[![My Skills](https://skillicons.dev/icons?i=java,python,ts,js,flutter,dart,react,nextjs,nodejs,html,css,tailwind,postgres,supabase,docker,git,github,vscode,linux&perline=10)](https://skillicons.dev)
+Tecnologias em estudo e uso nos projetos
 
 </div>
 
@@ -258,6 +265,6 @@ Construir uma trajetória que outra pessoa consiga verificar e reproduzir:
 
 ### Código é prática. Engenharia é decisão.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Videirafoo-181717?style=for-the-badge&logo=github)](https://github.com/Videirafoo)
+[GitHub — Videirafoo](https://github.com/Videirafoo)
 
 </div>
