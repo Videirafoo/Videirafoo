@@ -151,6 +151,14 @@ No laboratório, provoque uma entrada inválida, encontre a validação no Pytho
 
 ---
 
+### POO — ponte para aplicações maiores
+
+A [trilha VF04](./conteudos/poo/README.md) modela uma biblioteca em Python e Java. Compare classes, objetos, encapsulamento, abstração, herança, polimorfismo e composição; execute os testes e modifique o contrato para adicionar um tipo de item sem alterar a lógica central.
+
+**Evidência de domínio:** implemente a extensão Revista nas duas linguagens, valide o novo prazo e explique por que Biblioteca não precisa conhecer cada subtipo.
+
+---
+
 ## 7. Backend e banco de dados
 
 Quando estiver confortável com Python ou Java:

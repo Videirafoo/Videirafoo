@@ -178,6 +178,7 @@ Para quem está começando, o repositório possui uma trilha que combina documen
 - [`GUIA_DE_ESTUDOS.md`](./GUIA_DE_ESTUDOS.md) — mapa conceitual e evidências de domínio;
 - [`PADRAO_DE_ENSINO.md`](./PADRAO_DE_ENSINO.md) — regra canônica para criar conteúdo educacional;
 - **[Python para iniciantes](./conteudos/python-para-iniciantes)** — curso disponível neste repositório, com módulos 00–10 e projeto final.
+- **[POO em Python e Java — VF04](./conteudos/poo/README.md)** — dois projetos de biblioteca equivalentes, abstração, herança, polimorfismo, composição, testes e seis desafios.
 - [`ROADMAP.md`](./ROADMAP.md) — plano educacional de janeiro a junho de 2027
 - [`IDEIAS_DE_PROJETOS.md`](./IDEIAS_DE_PROJETOS.md) — **ideias, não projetos entregues**
 - [`ROADMAP_CONTEUDO.md`](./ROADMAP_CONTEUDO.md) — planejamento e estado das próximas entregas
