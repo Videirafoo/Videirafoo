@@ -42,6 +42,14 @@ class Emprestimo:
     vencimento: date
 
 
+class ItemNaoEncontrado(ValueError):
+    """A operação necessita de um item ou empréstimo existente."""
+
+
+class ConflitoBiblioteca(ValueError):
+    """A operação viola o estado atual do catálogo."""
+
+
 class Biblioteca:
     """Compõe itens e empréstimos; protege as regras pela API pública."""
 
@@ -53,7 +61,7 @@ class Biblioteca:
         if not isinstance(item, Item):
             raise TypeError("Informe um Item")
         if item.codigo in self._itens:
-            raise ValueError("Código já cadastrado")
+            raise ConflitoBiblioteca("Código já cadastrado")
         self._itens[item.codigo] = item
 
     def emprestar(self, codigo: str, leitor: str, hoje: date) -> Emprestimo:
@@ -62,9 +70,9 @@ class Biblioteca:
         if type(hoje) is not date:
             raise ValueError("Data inválida")
         if codigo not in self._itens:
-            raise ValueError("Item não cadastrado")
+            raise ItemNaoEncontrado("Item não cadastrado")
         if codigo in self._ativos:
-            raise ValueError("Item indisponível")
+            raise ConflitoBiblioteca("Item indisponível")
         item = self._itens[codigo]
         emprestimo = Emprestimo(codigo, leitor, hoje,
                                  hoje + timedelta(days=item.prazo_dias()))
@@ -74,8 +82,11 @@ class Biblioteca:
     def devolver(self, codigo: str) -> Emprestimo:
         codigo = texto(codigo, "Código")
         if codigo not in self._ativos:
-            raise ValueError("Empréstimo não encontrado")
+            raise ItemNaoEncontrado("Empréstimo não encontrado")
         return self._ativos.pop(codigo)
+
+    def catalogo(self) -> tuple[Item, ...]:
+        return tuple(self._itens.values())
 
     def disponiveis(self) -> tuple[Item, ...]:
         return tuple(item for codigo, item in self._itens.items()

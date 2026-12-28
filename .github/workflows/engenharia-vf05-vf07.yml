@@ -1,0 +1,51 @@
+name: Engenharia integrada VF05-VF07
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'conteudos/engenharia/**'
+      - 'conteudos/poo/python/**'
+      - '.github/workflows/engenharia-vf05-vf07.yml'
+  pull_request:
+    paths:
+      - 'conteudos/engenharia/**'
+      - 'conteudos/poo/python/**'
+      - '.github/workflows/engenharia-vf05-vf07.yml'
+permissions:
+  contents: read
+jobs:
+  integracao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Testes do domínio original
+        run: python -m unittest discover -s conteudos/poo/python -v
+      - name: Sintaxe
+        run: |
+          python -m compileall -q conteudos/engenharia
+          node --check conteudos/engenharia/app.js
+      - name: Contrato, SQLite e HTTP real
+        run: python -m unittest discover -s conteudos/engenharia -v
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Instalar ferramenta de teste (não é dependência da aplicação)
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Fluxo real em desktop e mobile
+        run: python -m conteudos.engenharia.smoke_browser

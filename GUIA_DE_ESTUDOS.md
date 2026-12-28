@@ -216,6 +216,12 @@ Leia [`QUALITY.md`](./QUALITY.md) e consiga identificar:
 
 ---
 
+### Projeto integrado — prática VF05–VF07
+
+Use a [biblioteca acadêmica integrada](./conteudos/engenharia/README.md) para transformar o domínio VF04 em aplicação local com casos de uso, SQL, HTTP e interface web. A [documentação de engenharia](./conteudos/engenharia/ENGENHARIA.md) contém requisitos rastreáveis, UML, ADRs e exercícios. Execute os testes de contrato em memória e SQLite; simule falhas, reinicie o processo e confirme a persistência.
+
+---
+
 ## 10. Engenharia de IA
 
 Depois dos fundamentos de software:

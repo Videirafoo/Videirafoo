@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca Acadêmica | Videirafoo</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#142c3a;background:#f2f5f4;line-height:1.5;--accent:#006f66;--line:#d8e4df}
+*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:auto;padding:32px 18px 60px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.3em 0}h2{margin:0 0 16px;font-size:1.2rem}header p,.muted{color:#4f6969}section{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.summary,.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.summary{margin:24px 0}.summary div{padding:18px;background:#e6f2ee;border-radius:12px}.summary strong{display:block;font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.2}label{display:block;margin:10px 0 4px;font-weight:600;font-size:.9rem}input,select,button{font:inherit;width:100%;min-height:44px;border-radius:8px;border:1px solid #aebfba;padding:9px 12px;background:#fff;color:#142c3a}button{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;cursor:pointer;margin-top:14px}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e3a82d;outline-offset:2px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;min-width:490px}th,td{padding:12px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{font-size:.8rem;text-transform:uppercase;color:#4f6969}.ok{color:#006f66}.loan{color:#9a4e07}#status{min-height:24px;color:#245c55}#status.error{color:#aa2419}footer{font-size:.85rem;color:#4f6969}
+</style><script src="/app.js" defer></script></head>
+<body><main><header><h1>Biblioteca acadêmica</h1><p>Catálogo, empréstimos e devoluções — aplicação local de Engenharia de Software.</p></header>
+<div class="summary" aria-label="Resumo"><div><span>Itens cadastrados</span><strong id="total">—</strong></div><div><span>Disponíveis</span><strong id="available">—</strong></div><div><span>Empréstimos ativos</span><strong id="active">—</strong></div></div>
+<p id="status" role="status" aria-live="polite">Carregando catálogo...</p>
+<div class="forms">
+<section><h2>Cadastrar item</h2><form id="register">
+<label for="code">Código</label><input id="code" name="codigo" required maxlength="40">
+<label for="title">Título</label><input id="title" name="titulo" required maxlength="120">
+<label for="type">Tipo</label><select id="type" name="tipo"><option value="livro">Livro físico</option><option value="ebook">Ebook</option></select>
+<button type="submit">Cadastrar</button></form></section>
+<section><h2>Registrar empréstimo</h2><form id="borrow">
+<label for="borrowCode">Item disponível</label><select id="borrowCode" name="codigo" required></select>
+<label for="reader">Leitor</label><input id="reader" name="leitor" required maxlength="120">
+<label for="start">Data inicial</label><input id="start" name="inicio" type="date" required>
+<button type="submit">Emprestar</button></form></section>
+<section><h2>Registrar devolução</h2><form id="return">
+<label for="returnCode">Empréstimo ativo</label><select id="returnCode" name="codigo" required></select>
+<button type="submit">Devolver</button></form></section>
+</div>
+<section><h2>Catálogo</h2><div class="table-wrap"><table><thead><tr><th>Código</th><th>Título</th><th>Tipo</th><th>Situação</th></tr></thead><tbody id="items"></tbody></table></div></section>
+<section><h2>Empréstimos ativos</h2><div class="table-wrap"><table><thead><tr><th>Código</th><th>Leitor</th><th>Início</th><th>Vencimento</th></tr></thead><tbody id="loans"></tbody></table></div></section>
+<footer>Use apenas dados fictícios. Aplicação de estudo sem autenticação, acessível exclusivamente em loopback.</footer>
+</main></body></html>
