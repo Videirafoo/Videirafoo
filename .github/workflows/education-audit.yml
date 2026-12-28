@@ -1,0 +1,35 @@
+name: Auditoria educacional VF02
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 12 * * 1'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'ROADMAP.md'
+      - 'QUALITY.md'
+      - 'scripts/education/**'
+      - '.github/workflows/education-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Testar auditor
+        run: python -m unittest discover -s scripts/education -p 'test_*.py'
+      - name: Auditar os 13 repositórios públicos
+        run: python scripts/education/audit_education.py --external
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: educational-audit
+          path: educational-audit.json
+          if-no-files-found: warn
