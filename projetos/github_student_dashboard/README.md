@@ -14,6 +14,7 @@ Ajudar estudantes a entenderem **como melhorar seus repositórios no GitHub** us
 - Trilha Educacional: https://github-student-dashboard-videirafoo.onrender.com/trilha
 - Matriz Viva de Competências: https://github-student-dashboard-videirafoo.onrender.com/competencias
 - Laboratório: https://github-student-dashboard-videirafoo.onrender.com/laboratorio
+- Laboratório de algoritmos VF03: `/algoritmos` (nesta versão de desenvolvimento; publicação depende do deploy). Busca linear, binária e Bubble Sort, passos, comparação de operações e desafios.
 - Saúde: `GET /healthz`
 - Descoberta: `GET /robots.txt` e `GET /sitemap.xml`
 
