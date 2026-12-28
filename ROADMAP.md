@@ -17,9 +17,9 @@ Escopo: repositórios públicos educacionais de `Videirafoo`. Este plano não é
 - [ ] VF02 — Homologar inventário, links, imagens, âncoras e evidências automatizadas. Não confundir ausência de teste com aprovação.
 - [ ] VF03 — Laboratório de algoritmos: passos, diferenças de custo, desafios e feedback. Homologar integração e acessibilidade.
 - [x] VF04 — Projetos POO em Python e Java, seis exercícios progressivos e CI de paridade ([código e documentação](./conteudos/poo/README.md)). Validação: 9 casos locais em Python e 9 em Java; consulte as execuções da CI para homologação do commit.
-- [ ] VF05 — Engenharia de software aplicada.
-- [ ] VF06 — APIs, SQL e integração.
-- [ ] VF07 — Projeto acadêmico integrado com demonstração e release.
+- [x] VF05 — Engenharia aplicada: requisitos, UML, SOLID, ADRs, porta de persistência e testes de contrato ([documentação](./conteudos/engenharia/ENGENHARIA.md)).
+- [x] VF06 — API HTTP local e SQLite com transações, validações, persistência e testes de integração ([execução](./conteudos/engenharia/README.md)).
+- [ ] VF07 — MVP acadêmico integrado implementado: interface web local, demonstração, 17 novos testes locais e smoke de navegador em CI. Publicação externa, revisão de segurança/acessibilidade e tag de release continuam pendentes.
 
 ## Critérios transversais
 
