@@ -1,0 +1,42 @@
+name: POO VF04 - Python e Java
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'conteudos/poo/**'
+      - '.github/workflows/poo-vf04.yml'
+  pull_request:
+    paths:
+      - 'conteudos/poo/**'
+      - '.github/workflows/poo-vf04.yml'
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Testar Python
+        run: python -m unittest discover -s conteudos/poo/python -v
+      - name: Compilar e testar Java
+        run: |
+          mkdir -p "$RUNNER_TEMP/vf04-java"
+          javac -encoding UTF-8 -d "$RUNNER_TEMP/vf04-java" conteudos/poo/java/*.java
+          java -cp "$RUNNER_TEMP/vf04-java" BibliotecaTest
+      - name: Comparar comportamento dos dois programas
+        run: |
+          python conteudos/poo/python/main.py > "$RUNNER_TEMP/vf04-python.txt"
+          java -cp "$RUNNER_TEMP/vf04-java" Main > "$RUNNER_TEMP/vf04-java.txt"
+          diff -u "$RUNNER_TEMP/vf04-python.txt" "$RUNNER_TEMP/vf04-java.txt"
+          cat "$RUNNER_TEMP/vf04-python.txt"
