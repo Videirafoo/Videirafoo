@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório de Algoritmos — Videirafoo</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3}*{box-sizing:border-box}main{max-width:850px;margin:auto;padding:24px 16px 60px}a{color:#58a6ff}nav{display:flex;gap:16px;flex-wrap:wrap}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.1}section{border:1px solid #30363d;background:#161b22;border-radius:14px;padding:20px;margin:18px 0}label{display:block;margin:12px 0 5px}input,select,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #484f58;background:#0d1117;color:#e6edf3;min-height:44px}input,select{width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #58a6ff}button.primary{background:#58a6ff;color:#07111f;font-weight:700}.actions,.cells{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.cell{border:1px solid #484f58;border-radius:8px;min-width:48px;padding:12px;text-align:center;font-variant-numeric:tabular-nums}.cell.active{border:3px solid #58a6ff;background:#153656;padding:10px;font-weight:700}p{line-height:1.6}.muted{color:#b1bac4}#error{color:#ff9b95}
+</style><script src="/static/algoritmos.js" defer></script></head>
+<body><main><nav aria-label="Navegação"><a href="/">Dashboard</a><a href="/laboratorio">Mini sistemas</a><a href="/trilha">Trilha</a></nav>
+<h1>Laboratório de algoritmos</h1><p class="muted">Explore cada comparação e troca com exemplos próprios.</p>
+<section><h2>Experimente</h2><label for="mode">Algoritmo</label><select id="mode"><option value="linear">Busca linear — O(n)</option><option value="binary">Busca binária — O(log n), dados ordenados</option><option value="bubble">Bubble sort — O(n²) no pior caso</option></select>
+<label for="values">Lista de inteiros, separados por vírgula</label><input id="values" value="7,2,9,4,12,1" maxlength="500">
+<label for="target">Alvo da busca (ignorado na ordenação)</label><input id="target" value="9" inputmode="numeric" maxlength="18">
+<div class="actions"><button id="run" class="primary">Gerar passos</button><button id="prev">Anterior</button><button id="next">Próximo</button></div>
+<p id="error" role="alert"></p><div id="cells" class="cells" aria-label="Valores atuais"></div><p id="status" aria-live="polite"></p><p id="comparison" class="muted"></p>
+</section><section><h2>Desafios progressivos</h2><p id="challenge"></p><label for="answer">Número de comparações</label><input id="answer" type="number" min="0" step="1"><div class="actions"><button id="check" class="primary">Verificar</button><button id="advance">Avançar</button><button id="restart">Recomeçar</button></div><p id="feedback" aria-live="polite"></p></section>
+<p class="muted">Comparações medem operações, não tempo real. Na busca binária, os índices pertencem à lista ordenada e a preparação não entra na contagem.</p>
+</main></body></html>

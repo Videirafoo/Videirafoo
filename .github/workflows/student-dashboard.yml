@@ -12,6 +12,9 @@ on:
       - "projetos/github_student_dashboard/requirements-dev.txt"
       - "projetos/github_student_dashboard/.coveragerc"
       - ".github/workflows/student-dashboard.yml"
+      - "README.md"
+      - "QUALITY.md"
+      - "ROADMAP.md"
   pull_request:
     branches: ["main"]
     paths:
@@ -23,6 +26,9 @@ on:
       - "projetos/github_student_dashboard/requirements-dev.txt"
       - "projetos/github_student_dashboard/.coveragerc"
       - ".github/workflows/student-dashboard.yml"
+      - "README.md"
+      - "QUALITY.md"
+      - "ROADMAP.md"
 
 permissions:
   contents: read
@@ -54,20 +60,25 @@ jobs:
           node --check projetos/github_student_dashboard/static/laboratorio_api_real.js
           node --check projetos/github_student_dashboard/static/trilha.js
           node --check projetos/github_student_dashboard/static/competencias.js
+          node --check projetos/github_student_dashboard/static/algoritmos.js
+          node --test projetos/github_student_dashboard/static/algoritmos.test.js
 
       - name: Run tests with real coverage
         run: |
+          set -o pipefail
           coverage erase
           coverage run --rcfile=projetos/github_student_dashboard/.coveragerc \
-            -m unittest discover -s projetos/github_student_dashboard -t . -p "test_*.py"
+            -m unittest discover -s projetos/github_student_dashboard -t . -p "test_*.py" 2>&1 | tee tests.txt
           coverage report --rcfile=projetos/github_student_dashboard/.coveragerc -m | tee coverage.txt
           coverage json --rcfile=projetos/github_student_dashboard/.coveragerc -o coverage.json
+          python -c 'import json,re,os; t=open("tests.txt").read(); n=int(re.search(r"Ran (\d+) tests?",t).group(1)); c=json.load(open("coverage.json"))["totals"]["percent_covered"]; print(json.dumps({"tests_run":n,"coverage_percent":round(c,1),"sha":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"]},indent=2))' > quality.json
           {
             echo "### Cobertura real de testes"
             echo
             echo "Gate mínimo: 90%."
             echo
             echo '```text'
+            cat quality.json
             cat coverage.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
@@ -101,5 +112,7 @@ jobs:
           path: |
             coverage.txt
             coverage.json
+            tests.txt
+            quality.json
             pip-audit.txt
           if-no-files-found: warn

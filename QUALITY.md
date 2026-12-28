@@ -117,6 +117,12 @@ Cada execução de qualidade publica o artefato `dashboard-quality-evidence` con
 
 Artefato da execução #135: [dashboard-quality-evidence](https://github.com/Videirafoo/Videirafoo/actions/runs/35014194113/artifacts/10415166150)
 
+## Evidências automáticas (VF02)
+
+A CI do Dashboard registra também `tests.txt` e `quality.json`, com contagem de testes executados, cobertura, SHA e identificador da execução. Consulte o artefato do run correspondente para números atuais; a tabela acima continua sendo o registro histórico #135.
+
+O workflow `education-audit.yml` gera `educational-audit.json` para os 13 repositórios públicos: checkout, README, links/âncoras heurísticos, HEAD em hosts permitidos e sintaxe Python via AST. Não executa código externo ou os testes dos repositórios auditados. HTTP 3xx, falhas de rede e referências não verificadas exigem revisão; o relatório não é selo de aprovação.
+
 ## Princípio
 
 > **Qualidade aqui precisa ser observável, reproduzível e ligada ao código real.**
